@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Anmeldung – pixelnewsde</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  code { display: block; padding: 12px; border: 1px solid #8886; border-radius: 8px; word-break: break-all; margin: 8px 0; }
+  button { padding: 8px 16px; border-radius: 8px; border: 1px solid #8888; cursor: pointer; }
+</style>
+</head>
+<body>
+<header><a href="index.html">pixelnewsde</a></header>
+
+<h1 id="title">Anmeldung</h1>
+<div id="out"><p>Diese Seite wird nach der Anmeldung bei TikTok, YouTube oder Instagram aufgerufen.</p></div>
+
+<script>
+  const p = new URLSearchParams(location.search);
+  const out = document.getElementById('out');
+  const title = document.getElementById('title');
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if (p.get('code')) {
+    title.textContent = 'Anmeldung erfolgreich';
+    out.innerHTML =
+      '<p>Kopiere diesen Code und gib ihn im pixelnewsde-Bot ein. Er ist nur ein paar Minuten gültig.</p>' +
+      '<code id="code">' + esc(p.get('code')) + '</code>' +
+      '<button id="copy">Code kopieren</button>' +
+      (p.get('state') ? '<p>State: <span>' + esc(p.get('state')) + '</span></p>' : '');
+    document.getElementById('copy').onclick = () => {
+      navigator.clipboard.writeText(p.get('code'));
+      document.getElementById('copy').textContent = 'Kopiert ✓';
+    };
+  } else if (p.get('error')) {
+    title.textContent = 'Anmeldung fehlgeschlagen';
+    out.innerHTML = '<p>Fehler: <strong>' + esc(p.get('error')) + '</strong></p>' +
+      (p.get('error_description') ? '<p>' + esc(p.get('error_description')) + '</p>' : '');
+  }
+</script>
+
+<footer>© 2026 pixelnewsde · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="impressum.html">Impressum</a></footer>
+</body>
+</html>
